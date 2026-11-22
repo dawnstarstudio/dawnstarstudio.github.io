@@ -1,0 +1,59 @@
+[
+  {
+    "title": "Shadow Freight",
+    "icon": "https://shadowfreight.dawnstarstudio80.workers.dev/shadow-logistics-icon.webp",
+    "url": "https://shadowfreight.dawnstarstudio80.workers.dev/",
+    "orientation": "landscape",
+    "width": 1680,
+    "height": 945
+  },
+  {
+    "title": "Slice Precision",
+    "icon": "https://sliceprecision.dawnstarstudio80.workers.dev/512-512.png",
+    "url": "https://sliceprecision.dawnstarstudio80.workers.dev/",
+    "orientation": "landscape",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "title": "Planet Breaker",
+    "icon": "https://planetbreaker.dawnstarstudio80.workers.dev/512-512.png",
+    "url": "https://planetbreaker.dawnstarstudio80.workers.dev/",
+    "orientation": "landscape",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "title": "Rift Arsenal",
+    "icon": "https://riftarsenal.dawnstarstudio80.workers.dev/rift-arsenal-icon.webp",
+    "url": "https://riftarsenal.dawnstarstudio80.workers.dev/",
+    "orientation": "landscape",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "title": "Mine Front",
+    "icon": "https://minefront.dawnstarstudio80.workers.dev/minefront-game-icon-512.webp",
+    "url": "https://minefront.dawnstarstudio80.workers.dev/",
+    "orientation": "landscape",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "title": "Circuit Mosaic",
+    "icon": "https://circuitmosaic.dawnstarstudio80.workers.dev/circuit-mosaic-cover-512.png",
+    "url": "https://circuitmosaic.dawnstarstudio80.workers.dev/",
+    "orientation": "landscape",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "title": "Roomshift Arena",
+    "icon": "https://roomshiftarena.dawnstarstudio80.workers.dev/roomshift-arena-cover.webp",
+    "url": "https://roomshiftarena.dawnstarstudio80.workers.dev/",
+    "orientation": "landscape",
+    "width": 1920,
+    "height": 1080
+  }
+  
+]

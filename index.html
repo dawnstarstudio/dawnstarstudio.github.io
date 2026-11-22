@@ -1,1 +1,35 @@
-<h1>Hello Dawnstar Studio</h1>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-adsense-account" content="ca-pub-9893155871189534">
+    <title>KXGAME</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="hall-header">
+      <div class="hall-inner brand">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <h1 class="brand-name">KXGAME</h1>
+      </div>
+    </header>
+
+    <main class="hall-inner library">
+      <p id="game-list-status" role="status"></p>
+      <div id="game-list" class="game-grid"></div>
+      <noscript><p>Enable JavaScript to view the games.</p></noscript>
+    </main>
+
+    <dialog id="game-dialog" class="game-dialog" aria-labelledby="game-title">
+      <header class="player-header">
+        <h2 id="game-title"></h2>
+        <button id="close-game" class="close-button" type="button">Close</button>
+      </header>
+      <div id="game-stage" class="game-stage">
+        <div id="game-viewport" class="game-viewport"></div>
+      </div>
+    </dialog>
+  </body>
+</html>
