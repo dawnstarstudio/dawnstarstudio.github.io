@@ -1,5 +1,13 @@
 [
   {
+    "title": "MineVoxel",
+    "icon": "https://minevoxel.dawnstarstudio80.workers.dev/MineVoxel-cover-512.webp",
+    "url": "https://minevoxel.dawnstarstudio80.workers.dev/",
+    "orientation": "landscape",
+    "width": 1680,
+    "height": 945
+  },	
+  {
     "title": "Shadow Freight",
     "icon": "https://shadowfreight.dawnstarstudio80.workers.dev/shadow-logistics-icon.webp",
     "url": "https://shadowfreight.dawnstarstudio80.workers.dev/",
