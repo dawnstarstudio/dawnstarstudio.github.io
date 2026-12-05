@@ -15,14 +15,11 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory work
    {
      "title": "Star Run",
      "icon": "./assets/game-icons/star-run.webp",
-     "url": "https://games.example.com/star-run/index.html",
-     "orientation": "landscape",
-     "width": 1280,
-     "height": 720
+     "url": "https://games.example.com/star-run/index.html"
    }
    ```
 
-3. Check the icon dimensions and path or URL, English title, and game URL before publishing. Use `landscape` when width is greater than height and `portrait` when height is greater than width. Width and height specify the game's viewport in CSS pixels.
+3. Check the icon dimensions and path or URL, English title, and game URL before publishing. The iframe fills all space below the player header and resizes with the window. Each game handles its own layout. Existing `orientation`, `width`, and `height` entries are ignored.
 4. Publish the static files together. From the deployed hall, open the card and verify that the remote game loads and accepts keyboard and mouse input inside the iframe.
 
 Use a direct HTTPS game URL on a separate origin. The game server must allow the deployed hall to frame it. Check the server's embedding policy if the game appears blank or the browser blocks it. [Content Security Policy specification](https://www.w3.org/TR/CSP3/#directive-frame-ancestors)

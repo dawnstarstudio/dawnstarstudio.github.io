@@ -8,37 +8,23 @@ const dialog = document.getElementById("game-dialog");
 const gameTitle = document.getElementById("game-title");
 const closeButton = document.getElementById("close-game");
 const stage = document.getElementById("game-stage");
-const viewport = document.getElementById("game-viewport");
 const configUrl = new URL("./games.json", document.baseURI);
 const siteDirectory = new URL(".", configUrl).href;
 let openGameSession;
 
-function fitGame() {
-  if (!openGameSession || !dialog.open) return;
-
-  const { frame, width, height } = openGameSession;
-  const scale = Math.min(1, stage.clientWidth / width, stage.clientHeight / height);
-  viewport.style.width = `${width * scale}px`;
-  viewport.style.height = `${height * scale}px`;
-  frame.style.transform = `scale(${scale})`;
-}
-
 function openGame(game, opener) {
   if (openGameSession) return false;
 
-  const { title, url, width, height } = game;
+  const { title, url } = game;
   const frame = document.createElement("iframe");
   frame.title = title;
-  frame.width = width;
-  frame.height = height;
   frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
   frame.src = url;
 
   gameTitle.textContent = title;
-  openGameSession = { frame, width, height, opener };
+  openGameSession = { frame, opener };
   dialog.showModal();
-  fitGame();
-  viewport.append(frame);
+  stage.append(frame);
   closeButton.focus();
   return true;
 }
@@ -51,8 +37,6 @@ dialog.addEventListener("close", () => {
   openGameSession = undefined;
   opener.focus({ preventScroll: true });
 });
-
-new ResizeObserver(fitGame).observe(stage);
 
 function showLastPlayed(time, timestamp) {
   const date = new Date(timestamp);
@@ -125,16 +109,9 @@ function readGame(entry, index) {
     throw new Error(`${row} must be an object.`);
   }
 
-  const { title, icon, url, orientation, width, height } = entry;
+  const { title, icon, url } = entry;
   if (typeof title !== "string" || !title.trim()) {
     throw new Error(`${row} needs a title.`);
-  }
-
-  const validOrientation = (orientation === "landscape" && width > height)
-    || (orientation === "portrait" && height > width);
-  if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height)
-      || width < 1 || height < 1 || !validOrientation) {
-    throw new Error(`${row} has an invalid orientation or viewport size.`);
   }
 
   if (typeof icon !== "string" || !icon.trim()) {
@@ -156,7 +133,7 @@ function readGame(entry, index) {
     throw new Error(`${row} needs an HTTPS game URL on a separate origin.`);
   }
 
-  return { title: title.trim(), icon: iconUrl.href, url: gameUrl.href, width, height };
+  return { title: title.trim(), icon: iconUrl.href, url: gameUrl.href };
 }
 
 async function loadGames() {
