@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="google-adsense-account" content="ca-pub-9893155871189534">
     <title>KXGAME</title>
-    <link rel="stylesheet" href="./styles.css?v=74c6c4af85d2">
-    <script src="./app.js?v=d1bbc56992c8" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=d3398ba3d072">
+    <script src="./app.js?v=bc3316d48b4c" defer></script>
   </head>
   <body>
     <header class="hall-header">
@@ -21,6 +21,15 @@
       <div id="game-list" class="game-grid"></div>
       <noscript><p>Enable JavaScript to view the games.</p></noscript>
     </main>
+
+    <dialog id="play-confirmation" class="play-confirmation" aria-labelledby="play-confirmation-title" aria-describedby="play-confirmation-message">
+      <h2 id="play-confirmation-title">Open game?</h2>
+      <p id="play-confirmation-message"></p>
+      <div class="confirmation-actions">
+        <button id="window-play" class="close-button" type="button" autofocus>Play in window</button>
+        <button id="confirm-play" class="close-button" type="button">Play in fullscreen</button>
+      </div>
+    </dialog>
 
     <dialog id="game-dialog" class="game-dialog" aria-labelledby="game-title">
       <header class="player-header">

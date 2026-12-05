@@ -4,16 +4,21 @@ document.addEventListener("contextmenu", (event) => event.preventDefault(), { ca
 
 const gameList = document.getElementById("game-list");
 const listStatus = document.getElementById("game-list-status");
-const dialog = document.getElementById("game-dialog");
+const dialog = /** @type {HTMLDialogElement} */ (document.getElementById("game-dialog"));
 const gameTitle = document.getElementById("game-title");
 const closeButton = document.getElementById("close-game");
 const stage = document.getElementById("game-stage");
+const confirmation = /** @type {HTMLDialogElement} */ (document.getElementById("play-confirmation"));
+const confirmationMessage = document.getElementById("play-confirmation-message");
+const confirmPlay = document.getElementById("confirm-play");
+const windowPlay = document.getElementById("window-play");
 const configUrl = new URL("./games.json", document.baseURI);
 const siteDirectory = new URL(".", configUrl).href;
 let openGameSession;
+let pendingGame;
 
-function openGame(game, opener) {
-  if (openGameSession) return false;
+async function openGame(game, opener, fullscreen) {
+  if (openGameSession) return;
 
   const { title, url } = game;
   const frame = document.createElement("iframe");
@@ -22,18 +27,62 @@ function openGame(game, opener) {
   frame.src = url;
 
   gameTitle.textContent = title;
-  openGameSession = { frame, opener };
+  const session = { frame, opener, ownsFullscreen: false };
+  openGameSession = session;
+
+  if (fullscreen && !document.fullscreenElement && document.fullscreenEnabled) {
+    try {
+      await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+      session.ownsFullscreen = true;
+    } catch (error) {
+      console.warn("Fullscreen request was declined. Opening the game in the page.", error);
+    }
+  }
+
   dialog.showModal();
   stage.append(frame);
   closeButton.focus();
-  return true;
+
+  const timestamp = new Date().toISOString();
+  showLastPlayed(opener.querySelector(".game-last-played"), timestamp);
+  try {
+    localStorage.setItem(`kxgame:last-played:${game.url}`, timestamp);
+  } catch {
+    // Keep the current timestamp visible even if it cannot be saved.
+  }
 }
+
+function playSelectedGame(fullscreen) {
+  if (!pendingGame || openGameSession) return;
+  const { game, opener } = pendingGame;
+  pendingGame = undefined;
+  confirmation.close();
+  openGame(game, opener, fullscreen);
+}
+
+confirmPlay.addEventListener("click", () => playSelectedGame(true));
+windowPlay.addEventListener("click", () => playSelectedGame(false));
+confirmation.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  playSelectedGame(false);
+});
+confirmation.addEventListener("close", () => {
+  pendingGame = undefined;
+});
 
 closeButton.addEventListener("click", () => dialog.close());
 
-dialog.addEventListener("close", () => {
-  const { frame, opener } = openGameSession;
+dialog.addEventListener("close", async () => {
+  if (!openGameSession) return;
+  const { frame, opener, ownsFullscreen } = openGameSession;
   frame.remove();
+  if (ownsFullscreen && document.fullscreenElement === document.documentElement) {
+    try {
+      await document.exitFullscreen();
+    } catch (error) {
+      console.warn("Could not exit fullscreen.", error);
+    }
+  }
   openGameSession = undefined;
   opener.focus({ preventScroll: true });
 });
@@ -90,15 +139,10 @@ function createCard(game) {
   label.append(arrow);
   card.append(icon, label, lastPlayed);
   card.addEventListener("click", () => {
-    if (!openGame(game, card)) return;
-
-    const timestamp = new Date().toISOString();
-    showLastPlayed(lastPlayed, timestamp);
-    try {
-      localStorage.setItem(storageKey, timestamp);
-    } catch {
-      // Keep the current timestamp visible even if it cannot be saved.
-    }
+    if (openGameSession || confirmation.open) return;
+    pendingGame = { game, opener: card };
+    confirmationMessage.textContent = `Fullscreen provides a better gaming experience with more space for ${game.title}. Press Esc to exit fullscreen.`;
+    confirmation.showModal();
   });
   return card;
 }

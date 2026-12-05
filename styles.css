@@ -167,6 +167,36 @@ body {
   font-weight: 400;
 }
 
+.play-confirmation {
+  width: min(420px, calc(100% - 32px));
+  padding: 24px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  color: var(--white);
+  background: #10104d;
+}
+
+.play-confirmation::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+.play-confirmation h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.play-confirmation p {
+  margin-block: 12px 20px;
+  overflow-wrap: anywhere;
+}
+
+.confirmation-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .game-dialog {
   position: fixed;
   inset: 0;

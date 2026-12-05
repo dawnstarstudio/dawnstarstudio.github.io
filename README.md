@@ -36,4 +36,6 @@ if (window.self !== window.top) {
 
 Cards appear in configuration order. An empty array shows `No games available yet.` Malformed JSON or an invalid entry shows `Game list is unavailable.` with details in the browser console.
 
+Opening a card shows a message explaining that fullscreen provides a better gaming experience. `Play in fullscreen` requests fullscreen for the hall document, then opens the game's iframe. `Play in window`, or dismissing the prompt with Esc, opens the game in the page. Both choices update its last-played timestamp. The browser can decline fullscreen or let the player exit using Esc. If fullscreen is unavailable, the game opens in the page. Closing the game exits fullscreen entered by this action.
+
 Inter 4.1 is served locally with its SIL Open Font License. [Inter release](https://github.com/rsms/inter/releases/tag/v4.1)
