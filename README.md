@@ -2,6 +2,8 @@
 
 `work/` is the static site root. It can be served directly without installing dependencies or running a build. To run it locally, start the following command from the KXGameHall project root and open [localhost:8000](http://127.0.0.1:8000/).
 
+Publish the entire site directory together, including `_headers`. The homepage references a content version for JavaScript and CSS. When changing either file, update its `v` value in `index.html` to the first 12 characters of that file's SHA-256 hash. Workers applies the included cache rules to the homepage, script, and stylesheet.
+
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory work
 ```
