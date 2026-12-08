@@ -6,6 +6,14 @@
     "orientation": "landscape",
     "width": 1680,
     "height": 945
+  },
+  {
+    "title": "MineRunning",
+    "icon": "https://minerunning.dawnstarstudio80.workers.dev/mine-running-cover-512.webp",
+    "url": "https://minerunning.dawnstarstudio80.workers.dev/",
+    "orientation": "portrait",
+    "width": 945,
+    "height": 1680
   },	
   {
     "title": "Shadow Freight",
